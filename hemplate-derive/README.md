@@ -7,7 +7,7 @@ re-exports the derive macro and the `Hemplate` trait. Requires Rust 1.91 or newe
 
 ```toml
 [dependencies]
-hemplate = "0.6.0"
+hemplate = "0.7.0"
 ```
 
 The derive and the runtime it generates code for are released together and

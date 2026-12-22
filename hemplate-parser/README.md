@@ -4,7 +4,7 @@ Tree-sitter parser wrapper for Hemplate templates. Requires Rust 1.91 or newer.
 
 ```toml
 [dependencies]
-hemplate-parser = "0.6.0"
+hemplate-parser = "0.7.0"
 ```
 
 Strict attribute-context checks run in `hemplate-derive`, not in this parser: a

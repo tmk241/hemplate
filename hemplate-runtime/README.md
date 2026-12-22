@@ -5,7 +5,7 @@ Requires Rust 1.91 or newer.
 
 ```toml
 [dependencies]
-hemplate-runtime = "0.6.0"
+hemplate-runtime = "0.7.0"
 ```
 
 Generated code, adapters and this runtime are released together under one

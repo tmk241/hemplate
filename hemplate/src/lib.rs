@@ -1,9 +1,9 @@
 //! hemplate: facade crate for the hemplate template language.
 //!
-//! `hemplate-runtime` is always available. The default `host` feature exposes
-//! AST/build APIs, while the independent `derive` feature exposes
-//! `#[derive(Hemplate)]`. Constrained targets can disable defaults and enable
-//! only `derive`, keeping parser and Tree-sitter dependencies host-only.
+//! It re-exports `hemplate-runtime` and, with the default `derive` feature,
+//! `#[derive(Hemplate)]`. The parser runs in the derive, on the build host: an
+//! application's own dependency graph holds neither it nor Tree-sitter. Tools
+//! that read templates themselves depend on `hemplate-core`.
 //!
 //! Dynamic native HTML Boolean attributes require a `bool`: false omits the
 //! attribute, true emits its name. Strings such as `"false"` are not accepted.
@@ -57,9 +57,6 @@ pub mod __runtime {
 }
 
 pub use hemplate_runtime::*;
-
-#[cfg(feature = "host")]
-pub use hemplate_core::{ast, BuildError, ExtractionError, ParseError};
 
 #[cfg(feature = "derive")]
 pub use hemplate_derive::Hemplate;

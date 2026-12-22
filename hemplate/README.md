@@ -4,7 +4,7 @@ Compile-time HTML templates for Rust. Requires Rust 1.91 or newer.
 
 ```toml
 [dependencies]
-hemplate = "0.6.0"
+hemplate = "0.7.0"
 ```
 
 Applications normally use `#[derive(Hemplate)]` with a matching `.heml` file under their package's `templates/` directory:
@@ -30,14 +30,9 @@ Escaped interpolation is the default. Raw interpolation `{+= ... =+}` accepts on
 
 Escaping protects text, not attributes that are read as code. A plain value in `on*`, `style`, `srcdoc`, a script or stylesheet URL, or the whole value of a URL attribute does not compile; use `hemplate::Url::parse`, a type implementing the context's trait, or an explicit `hemplate::Trusted` value. `href="/users/{+ id +}"` compiles as before. See "Untrusted values and attribute contexts" in the repository README.
 
-The default features provide derive support and host-side AST APIs. A constrained target can keep code generation on the host while linking only the parser-free runtime:
-
-```toml
-[dependencies]
-hemplate = { version = "0.6.0", default-features = false, features = ["derive"] }
-```
-
-Generated code continues to use the normal `hemplate` facade path.
+The default feature is `derive`. It parses templates on the build host, inside
+the proc macro; an application links only the parser-free runtime, also for
+constrained targets such as `wasm32-unknown-unknown`.
 
 ## Versions
 

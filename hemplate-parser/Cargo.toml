@@ -12,5 +12,5 @@ keywords = ["html", "parser", "template", "tree-sitter"]
 categories = ["parser-implementations", "development-tools"]
 
 [dependencies]
-tree-sitter = "0.25"
-tree-sitter-hemplate = { version = "=0.6.0", path = "../tree-sitter-hemplate" }
+tree-sitter = "0.27"
+tree-sitter-hemplate = { version = "=0.7.0", path = "../tree-sitter-hemplate" }

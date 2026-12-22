@@ -8,7 +8,7 @@ Add Hemplate to your project (Rust 1.91 or newer):
 
 ```toml
 [dependencies]
-hemplate = "0.6.0"
+hemplate = "0.7.0"
 ```
 
 Define a view:
@@ -310,25 +310,18 @@ exactly, so generated code always meets the runtime it was written for. There
 is no compatibility across releases: update them together. All packages
 require Rust **1.91** or newer.
 
-## Changes in 0.6
+## Changes in 0.7
 
-- An interpolation, raw output, component or element inside an SVG or MathML
-  `<script>` or `<style>` is a compile error; it used to render into code.
-- `hemplate_core::surface::ControlKind::File` carries `multiple`, and input
-  `type` keywords are matched ASCII-case-insensitively.
-- All packages share one version and pin each other exactly; the raw-output
-  guard no longer supports mixing a derive with an older runtime.
+- The parser uses tree-sitter 0.27. Cargo allows one tree-sitter version in a
+  dependency graph, so an application that uses tree-sitter itself needs 0.27.
+- `hemplate` is the runtime and the derive, and its default features leave the
+  parser out of the application. The `host` feature and the re-exports `ast`,
+  `BuildError`, `ExtractionError` and `ParseError` are gone: tools that read
+  templates depend on `hemplate-core`.
 
 ## Host compilation and target rendering
 
-The default `hemplate` features provide both derive support and host-side AST APIs. For constrained targets such as `wasm32-unknown-unknown`, disable the defaults and enable only the independent derive feature:
-
-```toml
-[dependencies]
-hemplate = { version = "0.6.0", default-features = false, features = ["derive"] }
-```
-
-Template parsing and proc-macro code generation still run on the host. Generated code renders through the parser-free `hemplate-runtime` crate on the target, so Tree-sitter is not linked into the target dependency graph.
+Template parsing and proc-macro code generation run on the build host, inside the derive. Generated code renders through the parser-free `hemplate-runtime` crate on the target, so Tree-sitter is not linked into the target dependency graph.
 
 ## Workspace
 

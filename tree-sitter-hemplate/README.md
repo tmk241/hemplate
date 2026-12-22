@@ -8,8 +8,8 @@ Requires Rust 1.91 or newer.
 
 ```toml
 [dependencies]
-tree-sitter = "0.25"
-tree-sitter-hemplate = "0.6.0"
+tree-sitter = "0.27"
+tree-sitter-hemplate = "0.7.0"
 ```
 
 The grammar package shares the Hemplate version, which is independent of the

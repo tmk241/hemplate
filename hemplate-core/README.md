@@ -5,7 +5,7 @@ Requires Rust 1.91 or newer.
 
 ```toml
 [dependencies]
-hemplate-core = "0.6.0"
+hemplate-core = "0.7.0"
 ```
 
 Every Hemplate package has the same version and pins the others exactly. Strict attribute-context enforcement

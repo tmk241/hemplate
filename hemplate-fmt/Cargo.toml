@@ -9,5 +9,5 @@ rust-version.workspace = true
 description = "Canonical formatter for Hemplate .heml templates"
 
 [dependencies]
-hemplate-parser = { version = "=0.6.0", path = "../hemplate-parser" }
-tree-sitter = "0.25"
+hemplate-parser = { version = "=0.7.0", path = "../hemplate-parser" }
+tree-sitter = "0.27"
